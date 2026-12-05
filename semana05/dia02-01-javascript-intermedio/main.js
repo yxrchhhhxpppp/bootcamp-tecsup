@@ -251,4 +251,22 @@ const nombres = alumnos
   return alumno.nombre
 })
 
-console.log(nombres)
+console.log(nombres) // ['Ana', 'Carla']
+
+// TODO: Devuelve una lista con los nombres de los alumnos con nota de 11 o más, en el mismo orden.
+
+
+const alumnos2 = [
+{ nombre: "Ana", nota: 15 },
+{ nombre: "Luis", nota: 9 },
+];
+
+const apodos = alumnos2 
+  .filter(function(alumno2){
+    return alumno2.nota >= 11
+  })
+  .map(function(alumno2){
+    return alumno2.nombre
+  })
+
+  console.log (apodos)
