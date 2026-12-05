@@ -1,0 +1,38 @@
+/* GENERALES */
+
+* {
+  /* Reseteador de estilos */
+  box-sizing: border-box;
+  margin: 0;
+}
+
+
+/* HEADER SECTION */
+
+.header {
+    padding: 1.5rem 1rem;
+}
+
+.header__wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    gap: 20px;
+    
+    border: 1px solid red;
+}
+
+.header__logo {
+    width: 150px;
+}
+
+.header__links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.header__links a {
+    text-decoration: none;
+    color: black;
+}
