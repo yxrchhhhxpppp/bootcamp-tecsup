@@ -182,3 +182,30 @@ const sumatoriaConReduce = numeros2.reduce(function(acumulador, valorActual) {
 }, 0)
 
 console.log(sumatoriaConReduce) // 202
+
+// OBJETOS, una forma de guardar información en pares de clave: valor
+
+// Un objeto sirve para agrupar  datos relacionados en un solo lugar
+
+const miObjetoVacio = {}
+
+console.log(miObjetoVacio)
+
+const persona = {
+  nombre: 'Jorge',
+  edad: 17,
+  esProgramador: true,
+  "mi color favorito": 'azúl',
+  coloresFavoritos: ['blanco', 'rojo', 'negro']
+}
+
+// Leer campos de un objeto (notación de punto y la de corchete)
+
+console.log(persona)
+console.log(persona.nombre) // Jorge
+console.log(persona.esProgramador) // true
+console.log(persona.edad) // 17
+console.log(persona.coloresFavoritos) // ['blanco', 'rojo', 'negro']
+console.log(persona.coloresFavoritos[1]) // ['blanco', 'rojo', 'negro'] --- un solo elemento de todo el arreglo, va de 0, 1, 2
+console.log(persona["mi color favorito"]) // azul
+console.log(persona.estadoCivil) // Undefined --- No está definido
