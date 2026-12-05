@@ -50,3 +50,15 @@ console.log(eliminarDuplicados([1,2,2,3])) // → [1,2,3]
 console.log(eliminarDuplicados(['a', 'b', 'a'])) // → ['a','b']
 console.log(eliminarDuplicados([])) // → []
 console.log(eliminarDuplicados([true, false, true])) // → [true, false]
+
+// Ejercicio 3: Invertir texto
+// Descripción: Invierte una cadena de texto.
+
+function invertirTexto(texto = '') {
+  return texto;
+}
+
+console.log('Ejercicio 3: Invertir texto')
+console.log(invertirTexto('hola')) // → 'aloh'
+console.log(invertirTexto('123')) // → '321'
+console.log(invertirTexto('')) // → ''
