@@ -6,11 +6,38 @@
   margin: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+
+  scroll-padding-top: 60px;     /* para que los enlaces # no queden tapados */
+}
 
 /* HEADER SECTION */
 
 .header {
     padding: 1.5rem 1rem;
+
+ position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+
+  /* Degradado: oscuro arriba, se desvanece hacia abajo */
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 12, 16, 0.85) 0%,
+    rgba(10, 12, 16, 0.55) 60%,
+    rgba(10, 12, 16, 0) 100%
+  );
+
+  /* Desenfoque que también se desvanece hacia abajo */
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+
+  border-bottom: none;
 }
 
 .header__wrapper {
@@ -20,19 +47,213 @@
     
     gap: 20px;
     
-    border: 1px solid red;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 30px 22px;   /* más aire abajo para que el difuminado respire */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .header__logo {
-    width: 150px;
+    height: 30px;              /* antes era más grande */
 }
 
 .header__links {
     display: flex;
-    gap: 1.5rem;
+    gap: 2rem;
 }
 
-.header__links a {
+.header__links a { color: #fff;
+    color: rgba(255, 255, 255, 0.85);
     text-decoration: none;
-    color: black;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;    /* letras más espaciadas = más elegante */
+    text-transform: uppercase;
+    transition: color 0.2s;
+}
+
+.header__links a:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+/* MAIN SECTION */
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;          /* para poder apilar capas dentro */
+  min-height: 85vh;
+  display: flex;
+  align-items: center;         /* centra el texto en vertical */
+  overflow: hidden;
+}
+
+/* La imagen de fondo ocupa todo el hero */
+.hero__fondo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;           /* llena el espacio sin deformar */
+  object-position: 70% center; /* mueve el encuadre para que se vea el carro */
+  z-index: 0;
+}
+
+/* Capa oscura sobre la mitad izquierda */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1;
+}
+
+/* El texto va encima de todo */
+.hero__texto {
+  position: relative;
+  z-index: 2;
+  width: 50%;
+  padding: 40px 60px;
+  color: #fff;
+
+  padding-top: 100px;
+}
+
+.hero__texto h1 {
+  font-size: 2.8rem;
+  margin-bottom: 12px;
+}
+
+.hero__texto h2 {
+  font-size: 1.4rem;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.hero__texto p {
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.hero__texto h3 {
+  font-size: 1.1rem;
+  margin-bottom: 28px;
+}
+
+/* ---------- Botones ---------- */
+.hero__botones {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 26px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-primary {
+  background: #0a6cf0;
+  color: #fff;
+  border: 2px solid #0a6cf0;
+}
+
+.btn-primary:hover {
+  background: #0856c2;
+  border-color: #0856c2;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+}
+
+.btn-outline:hover {
+  background: #fff;
+  color: #1a1a1a;
+}
+
+/* ---------- Catálogo ---------- */
+.catalogo {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+.catalogo__titulo {
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 400;
+  margin-bottom: 40px;
+}
+
+/* La cuadrícula: tantas columnas como quepan */
+.catalogo__grid {
+  display: grid;
+   grid-template-columns: repeat(3, 1fr);   /* 3 columnas iguales */
+  gap: 30px 20px;
+}
+
+/* Cada tarjeta */
+.vehiculo {
+  text-align: center;
+  padding: 16px;
+  border: 1px solid transparent;   /* invisible, pero reserva el espacio */
+  border-radius: 6px;
+  transition: border-color 0.2s;
+}
+
+.vehiculo:hover {
+  border-color: #9aa3ad;           /* aparece el borde al pasar el mouse */
+}
+
+.vehiculo__nombre {
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.vehiculo__precio {
+  font-size: 0.85rem;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.vehiculo__img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;             /* muestra el carro completo sin recortar */
+  margin-bottom: 20px;
+}
+
+.vehiculo__botones {
+  display: flex;
+  flex-direction: column;          /* un botón debajo del otro */
+  gap: 10px;
+}
+
+.vehiculo__botones .btn {
+  display: block;
+  text-align: center;
+  padding: 10px;
+}
+
+/* El btn-outline del hero era blanco; aquí el fondo es blanco, así que lo cambiamos */
+.vehiculo__botones .btn-outline {
+  color: #0a6cf0;
+  border-color: #0a6cf0;
+}
+
+.vehiculo__botones .btn-outline:hover {
+  background: #0a6cf0;
+  color: #fff;
 }
