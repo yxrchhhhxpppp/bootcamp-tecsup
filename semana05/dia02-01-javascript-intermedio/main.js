@@ -196,7 +196,10 @@ const persona = {
   edad: 17,
   esProgramador: true,
   "mi color favorito": 'azúl',
-  coloresFavoritos: ['blanco', 'rojo', 'negro']
+  coloresFavoritos: ['blanco', 'rojo', 'negro'],
+  suma(a, b) {
+    return a + b
+  }
 }
 
 // Leer campos de un objeto (notación de punto y la de corchete)
@@ -209,3 +212,43 @@ console.log(persona.coloresFavoritos) // ['blanco', 'rojo', 'negro']
 console.log(persona.coloresFavoritos[1]) // ['blanco', 'rojo', 'negro'] --- un solo elemento de todo el arreglo, va de 0, 1, 2
 console.log(persona["mi color favorito"]) // azul
 console.log(persona.estadoCivil) // Undefined --- No está definido
+
+persona.edad = 130
+console.log(persona)
+
+// Eliminar las propiedades de un objeto
+
+delete persona.esProgramador
+persona.coloresFavoritos = undefined  // mucho mejor para menos consumo cuando hay más datos
+
+console.log(persona)
+
+// Insertar una nueva propiedad a un objeto
+
+persona.platoFavorito = 'Arroz con mariscos'
+persona['juegos favoritos'] = ['Fortnite', 'Good of War', 'Mortal Kombat']
+
+console.log(persona)
+
+console.log(persona.suma(5, 9)) // 14
+
+// Encadenar funciones
+
+// Podemos encadenar métodos de arreglos porque cada uno devuelve un arreglo (map, filter, reduce)
+const alumnos = [
+  { nombre: 'Ana', nota: 15 },
+  { nombre: 'Luis', nota: 9 },
+  { nombre: 'Carla', nota: 18 },
+]
+
+// Traer solo los nombres de los alumnos que tengan la nota mayor o igual a 14
+
+const nombres = alumnos
+.filter(function(alumno) {
+  return alumno.nota >= 14
+})
+.map(function (alumno) {
+  return alumno.nombre
+})
+
+console.log(nombres)
