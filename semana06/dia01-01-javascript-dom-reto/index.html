@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Javascript + DOM: RETO</title>
+    <style>
+    body {
+      text-align: center;
+    }
+
+    main {
+      background-color: #dea;
+      padding: 16px;
+    }
+
+    #tecla {
+      color: blue;
+      font-size: 32px;
+    }
+
+    #caracter {
+      color: green;
+      font-size: 40px;
+    }
+  </style>
+</head>
+<body>
+    
+    <h1>Javascript + DOM: RETO</h1>
+
+    <main>
+        <h2>JS Key detect</h2>
+
+        <h3 id="tecla">00</h3>
+        <h4 id="caracter">A</h4>
+    </main>
+
+    <script>
+        let cantidad = 0
+        
+        const tecla = document.getElementById('tecla')
+        const caracter = document.getElementById('caracter')
+
+        // Toca agregar Keydown, se desencadena cuando presionamos cualquier tecla
+
+        document.addEventListener('keydown', function(event){
+            cantidad = cantidad + 1
+            console.log('Presionaste una tecla', event)
+
+            console.log(event.key) // Tecla presionada
+            console.log(event.keyCode)
+
+            let textoSalida = ''
+
+            if (event.keyCode === 123) {
+                textoSalida = 'SIMBOLO {'
+            } else {
+                textoSalida = event.key
+            }
+
+            console.log('Cantidad de teclas presionadas: ', cantidad)
+            console.log('Última tecla presionada: ', textoSalida)
+        })
+    </script>
+
+</body>
+</html>
