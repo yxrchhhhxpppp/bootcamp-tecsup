@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Javascript + DOM: Key event detect</title>
+  <style>
+    body {
+      text-align: center;
+    }
+
+    main {
+      background-color: #dea;
+      padding: 16px;
+    }
+
+    #tecla {
+      color: orangered;
+      font-size: 32px;
+    }
+
+    #caracter {
+      color: blue;
+      font-size: 40px;
+    }
+  </style>
+</head>
+<body>
+  
+  <h1>Javascript + DOM: Key event detect</h1>
+
+  <main>
+    <h2>JS Key detect</h2>
+
+    <h3 id="tecla">00</h3>
+    <h4 id="caracter">A</h4>
+  </main>
+
+  <script>
+    const tecla = document.getElementById('tecla')
+    const caracter = document.getElementById('caracter')
+
+    // Keydown, se desencadena cuando presionamos cualquier tecla
+
+    document.addEventListener('keydown', function(event) {
+        console.log('Presionaste una tecla', event)
+
+        console.log(event.keyCode) // Código ASCII
+        console.log(event.key) // Letra presionada
+
+        let textoSalida = ''
+        
+        if (event.keyCode === 65) {
+            textoSalida = 'TECLA A'
+        } else {
+            textoSalida = event.key
+        }
+        
+        tecla.textContent = event.keyCode
+        caracter.textContent = textoSalida
+    })
+
+    //console.log(tecla.textContent)
+    //tecla.textContent = '99'  // Escribiendo sobre los atributos del elemento HTML 
+    //console.log({ tecla })
+  </script>
+
+</body>
+</html>
